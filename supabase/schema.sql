@@ -107,3 +107,8 @@ grant execute on function public.meu_bilhete(text,boolean), public.admin_listar(
 
 -- senha inicial do painel (troque pelo próprio painel):
 -- insert into public.config(id, admin_hash) values (1, extensions.crypt('SUA_SENHA', extensions.gen_salt('bf')));
+
+-- fotos (douradas) de cada participante, mostradas no bilhete de quem tirou a pessoa
+alter table public.participantes add column if not exists foto text;
+-- admin_foto(senha, id, data_url) salva a foto; admin_listar e meu_bilhete passam a devolver a foto
+-- (ver migration "fotos_participantes" no projeto Supabase)

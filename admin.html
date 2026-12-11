@@ -24,8 +24,12 @@
 .stat span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.2}
 ul.list{list-style:none;margin:10px 0 0;padding:0}
 ul.list li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+ul.list .who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(255,255,255,.06) center bottom/cover no-repeat;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.av.gold{background-color:#d4a74c}
+ul.list .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 46px;gap:8px}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 ul.list .nm{font-size:17px;font-weight:600;letter-spacing:-.01em}
-ul.list .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 44px;gap:8px}
 .tag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
 .tag.ok{background:rgba(110,200,130,.16);color:#a9e7b6}
 .sm{min-height:46px;padding:0 16px;font-size:16px}
@@ -101,6 +105,7 @@ h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
 <div class="toast" id="toast"></div>
 
 <script src="config.js"></script>
+<script src="gold.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -108,7 +113,7 @@ let pw='';try{pw=sessionStorage.getItem('ae_admin')||''}catch(e){}
 let rows=[];
 const linkOf=t=>location.origin+'/?c='+t;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const errs={senha_invalida:'Senha incorreta.',minimo_3:'Precisa de pelo menos 3 participantes.',senha_curta:'A senha precisa de 8 caracteres ou mais.'};
+const errs={foto_invalida:'Essa foto é grande demais. Tente outra.',senha_invalida:'Senha incorreta.',minimo_3:'Precisa de pelo menos 3 participantes.',senha_curta:'A senha precisa de 8 caracteres ou mais.'};
 const em=e=>errs[e.message]||('Algo deu errado: '+e.message);
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1800)}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado!')}catch(e){
@@ -126,9 +131,10 @@ async function refresh(){
   $('drawBtn').textContent=drawn?'Refazer o sorteio':'Fazer o sorteio';
   $('empty').classList.toggle('hide',rows.length>0);
   $('list').innerHTML=rows.map(r=>`<li data-id="${esc(r.id)}">
-    <span class="nm">${esc(r.nome)}</span>
+    <span class="who"><span class="av ${r.foto?'gold':''}" ${r.foto?`style="background-image:url('${esc(r.foto)}')"`:''}>${r.foto?'':'sem foto'}</span><span class="nm">${esc(r.nome)}</span></span>
     <span class="tag ${r.aberto_em?'ok':''}">${r.aberto_em?'abriu':(drawn?'não abriu':'aguardando')}</span>
     <span class="acts"><button class="btn ghost sm" data-copy="${esc(r.token)}">Copiar link</button>
+    <label class="btn ghost sm file">${r.foto?'Trocar foto':'Foto'}<input type="file" accept="image/*" data-foto="${esc(r.id)}"></label>
     <button class="btn ghost x" data-del="${esc(r.id)}" aria-label="Remover ${esc(r.nome)}">×</button></span></li>`).join('');
 }
 async function login(p){
@@ -147,6 +153,12 @@ $('list').addEventListener('click',async e=>{
       setTimeout(()=>{d.dataset.sure='';d.textContent='×';d.classList.remove('red')},3000);return}
     try{await rpc('admin_remover',{p_senha:pw,p_id:d.dataset.del});await refresh();toast('Removido')}catch(err){toast(em(err))}
   }
+});
+$('list').addEventListener('change',async e=>{
+  const inp=e.target.closest('[data-foto]');if(!inp||!inp.files[0])return;
+  toast('Deixando a foto dourada…');
+  try{const url=await toGold(inp.files[0]);await rpc('admin_foto',{p_senha:pw,p_id:inp.dataset.foto,p_foto:url});await refresh();toast('Foto salva')}
+  catch(err){toast(em(err))}
 });
 $('copyAll').addEventListener('click',()=>{if(!rows.length)return toast('Nenhum participante');
   copy(rows.map(r=>r.nome+': '+linkOf(r.token)).join('\n'))});

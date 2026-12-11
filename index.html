@@ -41,8 +41,8 @@
 .skin{position:absolute;inset:0;border-radius:16px;overflow:hidden;color:#24170a;
   background:linear-gradient(118deg,#7a4f12 0%,#c48f2b 16%,#f1d283 31%,#fff3cc 40%,#e6b852 50%,#a9721c 64%,#efcd78 80%,#8c5d17 100%);
   background-size:260% 260%;background-position:calc(50% + var(--mx,0)*1%) calc(50% + var(--my,0)*1%);
-  -webkit-mask:radial-gradient(circle 13px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 13px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat}
+  -webkit-mask:radial-gradient(circle 13px at 0 80%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 80%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 13px at 0 80%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 80%,#0000 98%,#000) right/51% 100% no-repeat}
 .face.back{transform:rotateY(180deg)}
 /* textura de folha metálica + reflexo que segue o giro */
 .skin::before{content:"";position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;
@@ -52,13 +52,19 @@
     linear-gradient(calc(110deg + var(--mx,0)*1deg),transparent 30%,rgba(255,255,255,.55) 46%,transparent 60%)}
 .front .skin{display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px}
 .t-row{position:relative;z-index:1;display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
-.t-mid{position:relative;z-index:1;margin-bottom:22%}
+.t-mid{position:relative;z-index:1;margin-bottom:18%}
+.portrait{position:relative;z-index:1;flex:1;min-height:0;margin:12px -22px 6px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.portrait img{height:100%;width:auto;max-width:92%;object-fit:contain;object-position:bottom;mix-blend-mode:multiply;filter:contrast(1.08) saturate(1.05)}
+.has-photo .t-mid{margin-bottom:19%}
+.has-photo .t-name{font-size:clamp(32px,10vw,46px)}
 .t-lab{font-size:15px;font-weight:500;opacity:.75}
 .t-name{font-size:clamp(38px,12vw,54px);font-weight:600;letter-spacing:-.04em;line-height:.95;margin-top:6px;overflow-wrap:anywhere;color:#1f1407;
   text-shadow:0 1px 0 rgba(255,244,214,.55);transition:filter .35s}
-.t-name.blur{filter:blur(14px)}
+.t-name.blur,.portrait.blur img{filter:blur(14px)}
 .back .skin{display:grid;place-items:center;padding:28px}
-.back img{position:relative;z-index:1;width:88%;height:auto}
+.back .liga{position:relative;z-index:1;width:62%;height:auto;color:#24170a;opacity:.9;filter:drop-shadow(0 1px 0 rgba(255,242,205,.55))}
+.egg{position:absolute;z-index:1;top:16px;left:18px;font-size:8px;font-weight:500;letter-spacing:.02em;opacity:.38;transform:rotate(-90deg) translateX(-100%);transform-origin:0 0}
 .back small{position:absolute;bottom:20px;left:0;right:0;text-align:center;z-index:1;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .shadow{position:absolute;left:12%;right:12%;bottom:-26px;height:22px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(14px);transform:scaleX(var(--sh,1))}
 #hint2{bottom:calc(env(safe-area-inset-bottom) + 96px);color:rgba(244,239,230,.8)}
@@ -121,12 +127,28 @@
 <div class="ticketWrap">
   <div class="scene" id="scene">
     <div class="card3d" id="card" aria-live="polite">
-      <div class="face front"><div class="skin">
+      <div class="face front"><div class="skin" id="front">
         <div class="t-row"><span>Bilhete dourado</span><span>2026</span></div>
+        <div class="portrait hide" id="portrait"><img id="photo" alt="" draggable="false"></div>
         <div class="t-mid"><p class="t-lab" id="tLab">Você tirou</p><p class="t-name" id="tName"></p></div>
         <div class="t-row"><span>Anti-Espuma Awards</span><span>Liga Ágora</span></div>
       </div></div>
-      <div class="face back"><div class="skin"><img src="assets/titulo.webp" alt="" draggable="false"><small>Amigo secreto · Liga Ágora</small></div></div>
+      <div class="face back"><div class="skin"><svg class="liga" aria-label="Liga Ágora" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 330" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="21">
+    <path d="M168 26 V92 H208"/>
+    <path d="M234 26 V92"/>
+    <path d="M308 38 Q300 24 284 24 Q260 24 260 58 Q260 94 284 94 Q308 94 308 68 H288"/>
+    <path d="M332 92 L357 26 L382 92 M342 70 H372"/>
+  </g>
+  <g stroke-width="29">
+    <path d="M52 124 L64 104"/>
+    <path d="M30 304 L62 150 L94 304"/>
+    <path d="M190 170 Q190 140 160 140 Q130 140 130 172 V272 Q130 304 160 304 Q190 304 190 272 V232 H166"/>
+    <path d="M258 140 Q228 140 228 172 V272 Q228 304 258 304 Q288 304 288 272 V172 Q288 140 258 140 Z"/>
+    <path d="M326 304 V140 H352 Q386 140 386 174 V192 Q386 226 352 226 H342 L386 304"/>
+    <path d="M418 304 L450 150 L482 304"/>
+  </g>
+</svg><span class="egg">ei, tá olhando o que aqui atrás?</span><small>Amigo secreto · Anti-Espuma Awards</small></div></div>
     </div>
     <div class="shadow" id="shadow"></div>
   </div>
@@ -207,6 +229,8 @@ async function reveal(){
   try{const r=await rpc('meu_bilhete',{p_token:token,p_abrir:true});if(r&&r[0])data=r[0]}catch(e){}
   await foamWipe(()=>{
     h.style.transition='none';h.classList.add('down');
+    const ph=data&&data.sorteio_feito&&data.sorteado_foto;
+    $('portrait').classList.toggle('hide',!ph);$('front').classList.toggle('has-photo',!!ph);if(ph)$('photo').src=ph;
     if(data&&data.sorteio_feito){$('tLab').textContent='Você tirou';$('tName').textContent=data.sorteado;$('toggle').classList.remove('hide')}
     else{$('tLab').textContent='Calma, '+(data?data.nome.split(' ')[0]:'')+'.';$('tName').textContent='Sorteio em breve';$('toggle').classList.add('hide')}
     T.ry=-25;T.vy=0;T.target=0;$('scene').classList.add('show');startSpin();
@@ -214,10 +238,10 @@ async function reveal(){
   setTimeout(()=>{burst();$('after').classList.add('on');$('hint2').classList.add('on');busy=false},800);
 }
 $('hand').addEventListener('click',reveal);
-$('toggle').addEventListener('click',()=>{const n=$('tName');n.classList.toggle('blur');$('toggle').textContent=n.classList.contains('blur')?'Mostrar':'Esconder'});
+$('toggle').addEventListener('click',()=>{const n=$('tName');n.classList.toggle('blur');$('portrait').classList.toggle('blur',n.classList.contains('blur'));$('toggle').textContent=n.classList.contains('blur')?'Mostrar':'Esconder'});
 $('again').addEventListener('click',()=>{
   if(busy)return;busy=true;$('after').classList.remove('on');$('hint2').classList.remove('on');
-  foamWipe(()=>{$('scene').classList.remove('show');$('tName').classList.remove('blur');$('toggle').textContent='Esconder';stopSpin();showHand()})
+  foamWipe(()=>{$('scene').classList.remove('show');$('tName').classList.remove('blur');$('portrait').classList.remove('blur');$('toggle').textContent='Esconder';stopSpin();showHand()})
     .then(()=>setTimeout(()=>busy=false,600));
 });
 
