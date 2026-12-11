@@ -112,3 +112,5 @@ grant execute on function public.meu_bilhete(text,boolean), public.admin_listar(
 alter table public.participantes add column if not exists foto text;
 -- admin_foto(senha, id, data_url) salva a foto; admin_listar e meu_bilhete passam a devolver a foto
 -- (ver migration "fotos_participantes" no projeto Supabase)
+
+-- admin_renomear(senha, id, nome): troca o nome (sem repetir nomes)

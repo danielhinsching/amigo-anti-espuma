@@ -38,6 +38,9 @@ ul.list .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 46px;
 .bank span{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 4px;font-size:10px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bank button.on{outline:2px solid var(--ink);outline-offset:2px}
 .sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ul.list button.nm{border:0;background:none;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left}
+ul.list button.nm svg{opacity:.4}
+ul.list .nmin{font-size:16px;padding:8px 10px;border-radius:10px;width:100%}
 ul.list .nm{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .tag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
 .tag.ok{background:rgba(110,200,130,.16);color:#a9e7b6}
@@ -132,7 +135,7 @@ let pw='';try{pw=sessionStorage.getItem('ae_admin')||''}catch(e){}
 let rows=[];
 const linkOf=t=>location.origin+'/?c='+t;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const errs={foto_invalida:'Essa foto é grande demais. Tente outra.',senha_invalida:'Senha incorreta.',minimo_3:'Precisa de pelo menos 3 participantes.',senha_curta:'A senha precisa de 8 caracteres ou mais.'};
+const errs={nome_repetido:'Já tem alguém com esse nome.',nome_invalido:'Nome inválido.',foto_invalida:'Essa foto é grande demais. Tente outra.',senha_invalida:'Senha incorreta.',minimo_3:'Precisa de pelo menos 3 participantes.',senha_curta:'A senha precisa de 8 caracteres ou mais.'};
 const em=e=>errs[e.message]||('Algo deu errado: '+e.message);
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1800)}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado!')}catch(e){
@@ -150,7 +153,7 @@ async function refresh(){
   $('drawBtn').textContent=drawn?'Refazer o sorteio':'Fazer o sorteio';
   $('empty').classList.toggle('hide',rows.length>0);
   $('list').innerHTML=rows.map(r=>`<li data-id="${esc(r.id)}">
-    <span class="who"><span class="av ${r.foto?'gold':''}" ${r.foto?`style="background-image:url('${esc(r.foto)}')"`:''}>${r.foto?'':esc(r.nome.trim()[0]||'?').toUpperCase()}</span><span class="nm">${esc(r.nome)}</span></span>
+    <span class="who"><span class="av ${r.foto?'gold':''}" ${r.foto?`style="background-image:url('${esc(r.foto)}')"`:''}>${r.foto?'':esc(r.nome.trim()[0]||'?').toUpperCase()}</span><button class="nm" data-edit="${esc(r.id)}" aria-label="Editar nome de ${esc(r.nome)}">${esc(r.nome)}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></span>
     <span class="tag ${r.aberto_em?'ok':''}">${r.aberto_em?'abriu':(drawn?'não abriu':'aguardando')}</span>
     <span class="acts"><button class="btn ghost sm" data-copy="${esc(r.token)}">Copiar link</button>
     <button class="btn ghost sm" data-pick="${esc(r.id)}">${r.foto?'Trocar foto':'Foto'}</button>
@@ -167,6 +170,14 @@ $('loginForm').addEventListener('submit',e=>{e.preventDefault();$('loginErr').te
 $('list').addEventListener('click',async e=>{
   const c=e.target.closest('[data-copy]'),d=e.target.closest('[data-del]'),pk=e.target.closest('[data-pick]');
   if(pk)return openSheet(pk.dataset.pick);
+  const ed=e.target.closest('[data-edit]');
+  if(ed){const r=rows.find(x=>x.id===ed.dataset.edit);const inp=document.createElement('input');inp.className='nmin';inp.value=r.nome;inp.maxLength=60;
+    inp.setAttribute('aria-label','Novo nome');ed.replaceWith(inp);inp.focus();inp.select();let done=false;
+    const save=async()=>{if(done)return;done=true;const v=inp.value.trim();
+      if(!v||v===r.nome)return refresh();
+      try{await rpc('admin_renomear',{p_senha:pw,p_id:r.id,p_nome:v});toast('Nome salvo')}catch(err){toast(em(err))}refresh()};
+    inp.addEventListener('keydown',k=>{if(k.key==='Enter')inp.blur();if(k.key==='Escape'){done=true;refresh()}});
+    inp.addEventListener('blur',save);return}
   if(c){const r=rows.find(x=>x.token===c.dataset.copy);copy(r.nome+': '+linkOf(r.token))}
   if(d){
     if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='?';d.classList.add('red');toast(rows.some(r=>r.tem_par)?'Toque de novo para remover (o sorteio será desfeito)':'Toque de novo para remover');
