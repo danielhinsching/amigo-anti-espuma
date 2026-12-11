@@ -1,3 +1,4 @@
+-- Obs.: a API do Supabase recusa UPDATE sem WHERE, por isso todo update tem filtro.
 -- Amigo Secreto Anti-Espuma — esquema do Supabase (já aplicado no projeto amigo-anti-espuma)
 -- As tabelas ficam fechadas (RLS sem políticas). O site só conversa com o banco pelas funções abaixo:
 --   meu_bilhete(token)        -> o participante vê o próprio nome e quem tirou
@@ -70,8 +71,8 @@ create or replace function public.admin_remover(p_senha text, p_id uuid)
 returns void language plpgsql security definer set search_path = public as $$
 begin
   if not _admin_ok(p_senha) then raise exception 'senha_invalida'; end if;
-  update participantes set sorteado_id = null, aberto_em = null;
-  update config set sorteado_em = null;
+  update participantes set sorteado_id = null, aberto_em = null where sorteado_id is not null or aberto_em is not null;
+  update config set sorteado_em = null where id = 1;
   delete from participantes where id = p_id;
 end $$;
 
@@ -87,7 +88,7 @@ begin
   for i in 1..n loop
     update participantes set sorteado_id = ids[(i % n) + 1], aberto_em = null where id = ids[i];
   end loop;
-  update config set sorteado_em = now();
+  update config set sorteado_em = now() where id = 1;
   return n;
 end $$;
 
@@ -96,7 +97,7 @@ returns void language plpgsql security definer set search_path = public, extensi
 begin
   if not _admin_ok(p_senha) then raise exception 'senha_invalida'; end if;
   if length(p_nova) < 8 then raise exception 'senha_curta'; end if;
-  update config set admin_hash = extensions.crypt(p_nova, extensions.gen_salt('bf'));
+  update config set admin_hash = extensions.crypt(p_nova, extensions.gen_salt('bf')) where id = 1;
 end $$;
 
 revoke all on function public.meu_bilhete(text,boolean), public.admin_listar(text), public.admin_adicionar(text,text[]),
