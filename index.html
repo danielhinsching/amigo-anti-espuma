@@ -11,17 +11,17 @@
 <meta property="og:title" content="Seu bilhete dourado chegou">
 <meta property="og:description" content="Amigo secreto · Anti-Espuma Awards · Liga Ágora">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/mao.webp">
 <link rel="stylesheet" href="style.css">
 <style>
 .spacer{flex:1;min-height:20px}
 #login .card{margin-bottom:calc(20dvh + 10px)}
-.note{margin:14px 0 0;font-size:13px;color:#a8997d;text-align:center}
+.note{margin:14px 0 0;font-size:16px;font-style:italic;color:#a8997d;text-align:center}
 .seal{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.seal b{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:22px Anton,sans-serif;color:#5a2c00;
+.seal b{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:22px 'Playfair Display',Georgia,serif;color:#5a2c00;
   background:radial-gradient(circle at 35% 30%,#fff2b8,#f0b743 55%,#a8641a);box-shadow:0 4px 14px rgba(240,180,60,.35)}
-.seal span{font-size:12px;letter-spacing:.28em;font-weight:700;color:var(--gold2)}
+.seal span{font:italic 600 15px/1 'Playfair Display',Georgia,serif;letter-spacing:.18em;color:var(--gold2)}
 
 /* palco da revelação */
 .hand{position:fixed;left:50%;bottom:4dvh;z-index:1;height:min(56dvh,122vw,680px);aspect-ratio:1002/1343;border:0;padding:0;background:url(assets/mao.webp) center/contain no-repeat;
@@ -33,7 +33,7 @@
 .hand:focus-visible{outline:3px solid #fff3c4;outline-offset:-30px}
 .hint{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);z-index:4;white-space:nowrap;
   padding:10px 16px;border-radius:999px;background:rgba(14,8,9,.8);border:1px solid rgba(243,196,99,.5);color:var(--gold2);
-  font-weight:700;letter-spacing:.2em;font-size:12px;opacity:0;transition:opacity .5s;pointer-events:none}
+  font:italic 600 15px/1 'Playfair Display',Georgia,serif;letter-spacing:.08em;opacity:0;transition:opacity .5s;pointer-events:none}
 .hint.on{opacity:1;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.05)}}
 
@@ -52,18 +52,19 @@
 @keyframes shine{45%,100%{transform:translateX(130%)}}
 .t-main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 22px 10px;text-align:center}
 .t-main::before{content:"";position:absolute;inset:12px 12px 0;border:1.5px solid rgba(90,45,0,.35);border-bottom:0;border-radius:10px 10px 0 0}
-.t-top{font-weight:700;letter-spacing:.32em;font-size:11px;opacity:.85}
+.t-top{font:italic 700 15px/1 'Playfair Display',Georgia,serif;letter-spacing:.14em;opacity:.85}
 .t-star{margin:10px 0 6px;font-size:16px;letter-spacing:.6em;color:#8d0f1c;opacity:.8}
-.t-lab{font-size:17px;font-weight:600}
-.t-name{font:clamp(40px,13vw,62px)/.98 Anton,Impact,sans-serif;color:#8d0f1c;text-shadow:0 1px 0 rgba(255,240,200,.85);margin:8px 0 0;
+.t-lab{font:italic 500 21px/1.1 'Cormorant Garamond',Georgia,serif;font-weight:600}
+.t-name{font:900 clamp(40px,12.5vw,60px)/1 'Playfair Display',Georgia,serif;color:#8d0f1c;text-shadow:0 1px 0 rgba(255,240,200,.85);margin:8px 0 0;
   overflow-wrap:anywhere;transition:filter .35s}
 .t-name.blur{filter:blur(16px)}
 .t-stub{position:relative;border-top:2px dashed rgba(90,45,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 16px 16px;text-align:center}
-.t-stub b{font:20px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#5a2c00}
-.t-stub small{font-weight:700;letter-spacing:.26em;font-size:10px;opacity:.75}
-.after{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;
-  padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);opacity:0;transform:translateY(20px);transition:.5s .9s;pointer-events:none}
+.t-stub b{font:800 18px/1 'Playfair Display',Georgia,serif;letter-spacing:.12em;color:#5a2c00}
+.t-stub small{font:italic 600 14px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;opacity:.8}
+.after{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:0 auto;
+  padding:28px 18px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(transparent,rgba(7,4,5,.78) 45%);opacity:0;transform:translateY(20px);transition:.5s .9s;pointer-events:none}
 .after.on{opacity:1;transform:none;pointer-events:auto}
+.after .btn{white-space:nowrap;padding:0 14px}
 .burst span{position:fixed;left:50%;top:45%;z-index:4;border-radius:50%;border:1.5px solid rgba(255,244,215,.95);
   background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.7) 0 12%,rgba(255,255,255,.05) 35%,rgba(255,200,240,.25));pointer-events:none;animation:pop 1.7s ease-out forwards}
 /* cortina de espuma: sobe, cobre a tela e escorre revelando o bilhete */
@@ -84,17 +85,17 @@
 
 <main class="wrap" id="login">
   <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1200" height="365">
-  <p class="kicker">AMIGO SECRETO</p>
+  <p class="kicker">Amigo Secreto</p>
   <div class="spacer"></div>
   <section class="card">
     <div id="hello" class="hide">
-      <div class="seal"><b>★</b><span>BILHETE DOURADO</span></div>
+      <div class="seal"><b>★</b><span>Bilhete Dourado</span></div>
       <h2 id="helloName">Olá!</h2>
       <p>Tem um bilhete dourado com o seu nome esperando por você. Quem será que você tirou?</p>
-      <button class="btn full" id="enter">Abrir meu bilhete</button>
+      <button class="btn full" id="enter"><span class="orn">✦</span>Abrir meu bilhete<span class="orn">✦</span></button>
     </div>
     <form id="codeForm" class="hide">
-      <div class="seal"><b>★</b><span>ACESSO</span></div>
+      <div class="seal"><b>★</b><span>Acesso</span></div>
       <h2>Entrar</h2>
       <p>Abra o link que você recebeu no privado ou cole o código aqui.</p>
       <label for="code">Código do bilhete</label>
@@ -106,7 +107,7 @@
   </section>
 </main>
 
-<div class="hint" id="hint">TOQUE NO ENVELOPE</div>
+<div class="hint" id="hint">Toque no envelope</div>
 <button class="hand" id="hand" aria-label="Abrir o bilhete dourado" hidden></button>
 
 <div class="foam" id="foam" aria-hidden="true">
@@ -120,12 +121,12 @@
 
 <div class="ticketWrap"><div class="ticket" id="ticket" aria-live="polite">
   <div class="t-main">
-    <div class="t-top">BILHETE DOURADO</div>
+    <div class="t-top">Bilhete Dourado</div>
     <div class="t-star">★ ★ ★</div>
     <div class="t-lab" id="tLab">Você tirou</div>
     <div class="t-name" id="tName"></div>
   </div>
-  <div class="t-stub"><b>ANTI-ESPUMA AWARDS</b><small>AMIGO SECRETO · LIGA ÁGORA</small></div>
+  <div class="t-stub"><b>ANTI-ESPUMA AWARDS</b><small>Amigo secreto · Liga Ágora</small></div>
 </div></div>
 <div class="after" id="after">
   <button class="btn ghost" id="toggle">Esconder</button>
