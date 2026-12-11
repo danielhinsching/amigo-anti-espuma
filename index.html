@@ -39,13 +39,14 @@
 
 /* bilhete dourado (vertical, feito para o celular) */
 .ticketWrap{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px 20px calc(env(safe-area-inset-bottom) + 96px);perspective:1100px;pointer-events:none}
-.ticket{position:relative;width:min(80vw,330px);aspect-ratio:.64;border-radius:18px;color:#3e1c02;pointer-events:auto;
+.ticket{position:relative;width:min(80vw,330px);aspect-ratio:.64;border-radius:18px;color:#3e1c02;
   background:linear-gradient(155deg,#fff3bd 0%,#f7cd62 20%,#dd9e2e 46%,#f8d77c 60%,#c07e1f 82%,#f1c15a 100%);
   box-shadow:0 34px 80px rgba(0,0,0,.7),0 0 70px rgba(243,196,99,.35),inset 0 0 0 2px rgba(255,248,215,.75);
   -webkit-mask:radial-gradient(circle 15px at 0 70%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 70%,#0000 97%,#000) right/51% 100% no-repeat;
           mask:radial-gradient(circle 15px at 0 70%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 70%,#0000 97%,#000) right/51% 100% no-repeat;
-  transform:translateY(75dvh) rotateX(65deg) scale(.55);opacity:0;transition:transform 1.5s cubic-bezier(.15,1.15,.3,1),opacity .35s;overflow:hidden;
+  transform:translateY(24px) scale(.9);opacity:0;transition:transform 1.6s cubic-bezier(.2,1,.3,1),opacity .2s;overflow:hidden;
   display:grid;grid-template-rows:70% 30%}
+.ticket:not(.show){pointer-events:none;visibility:hidden;transition:transform 1.6s,opacity .2s,visibility 0s .2s}
 .ticket.show{transform:none;opacity:1}
 .ticket::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-130%);animation:shine 3.4s ease-in-out 1.6s infinite}
 @keyframes shine{45%,100%{transform:translateX(130%)}}
@@ -65,6 +66,16 @@
 .after.on{opacity:1;transform:none;pointer-events:auto}
 .burst span{position:fixed;left:50%;top:45%;z-index:4;border-radius:50%;border:1.5px solid rgba(255,244,215,.95);
   background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.7) 0 12%,rgba(255,255,255,.05) 35%,rgba(255,200,240,.25));pointer-events:none;animation:pop 1.7s ease-out forwards}
+/* cortina de espuma: sobe, cobre a tela e escorre revelando o bilhete */
+.curtain{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:6;pointer-events:none;transform:translateY(calc(100% + 60vw))}
+.curtain.in{transform:translateY(0);transition:transform .95s cubic-bezier(.25,.9,.35,1.02)}
+.curtain.out{transform:translateY(calc(100% + 60vw));transition:transform 1.7s cubic-bezier(.55,.05,.7,.6)}
+.c-body{position:absolute;inset:-24px 0 0;-webkit-mask:linear-gradient(transparent,#000 34px);mask:linear-gradient(transparent,#000 34px);background:linear-gradient(#e2e5e9,#d3d7dc 50%,#dfe2e6);overflow:hidden}
+.c-body i{position:absolute;width:var(--w);left:var(--x);top:var(--t);aspect-ratio:900/367;background:url(assets/puff.webp) center/100% 100% no-repeat;
+  transform:scaleX(var(--f,1));filter:brightness(var(--b,1))}
+.c-edge{position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:60vw}
+.c-edge i{position:absolute;bottom:0;width:var(--w);left:var(--x);aspect-ratio:900/367;background:url(assets/puff.webp) center/100% 100% no-repeat;
+  transform:translateY(var(--y)) scaleX(var(--f,1));transform-origin:50% 100%;animation:breathe var(--d,3s) ease-in-out infinite}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3);opacity:0}}
 </style>
 </head>
@@ -121,6 +132,13 @@
   <button class="btn" id="again">Ver de novo</button>
 </div>
 <div class="burst" id="burst"></div>
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="c-edge">
+    <i style="--x:-45%;--w:125%;--y:72%;--d:2.6s"></i><i style="--x:35%;--w:120%;--y:75%;--d:3.1s;--f:-1"></i>
+    <i style="--x:-12%;--w:130%;--y:82%;--d:2.8s;--f:-1"></i><i style="--x:-70%;--w:120%;--y:88%;--d:3.3s;--f:-1"></i><i style="--x:55%;--w:120%;--y:90%;--d:2.9s"></i>
+  </div>
+  <div class="c-body" id="cbody"></div>
+</div>
 
 <script src="config.js"></script>
 <script>
@@ -154,7 +172,7 @@ async function load(t){
 $('codeForm').addEventListener('submit',e=>{e.preventDefault();const v=$('code').value.trim();const m=v.match(/[?&]c=([a-f0-9]+)/i);load(m?m[1]:v)});
 
 function showHand(){
-  const h=$('hand');h.hidden=false;h.classList.remove('down','up');
+  const h=$('hand');h.hidden=false;h.classList.remove('down','up');h.style.transition='';
   requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('up')));
   setTimeout(()=>$('hint').classList.add('on'),1400);
 }
@@ -170,16 +188,32 @@ async function reveal(){
   const h=$('hand');if(busy||h.classList.contains('down'))return;busy=true;
   $('hint').classList.remove('on');vib([20,40,30]);
   try{const r=await rpc('meu_bilhete',{p_token:token,p_abrir:true});if(r&&r[0])data=r[0]}catch(e){}
-  h.classList.add('down');
+  await foamWipe(()=>{
+  h.classList.add('down');h.style.transition='none';
   if(data&&data.sorteio_feito){$('tLab').textContent='Você tirou';$('tName').textContent=data.sorteado;$('toggle').classList.remove('hide')}
   else{$('tLab').textContent='Calma, '+(data?data.nome.split(' ')[0]:'')+'!';$('tName').textContent='Sorteio em breve';$('toggle').classList.add('hide')}
-  setTimeout(()=>{$('ticket').classList.add('show');burst();$('after').classList.add('on');busy=false},500);
+  $('ticket').classList.add('show');
+  });
+  setTimeout(()=>{burst();$('after').classList.add('on');busy=false},700);
+}
+{const cb=$('cbody');let html='';let sd=3;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let row=0;row<11;row++)for(let k=0;k<3;k++){const w=120+r()*60;
+    html+=`<i style="--w:${w.toFixed(0)}%;--x:${(-70+k*55+r()*30).toFixed(0)}%;--t:${(row*9.5-12+r()*5).toFixed(1)}%;--f:${r()<.5?-1:1};--b:${(.86+r()*.16).toFixed(2)}"></i>`}
+  cb.innerHTML=html}
+// a espuma sobe, cobre tudo, troca a cena por baixo e escorre para baixo
+function foamWipe(swap){
+  const c=$('curtain');
+  return new Promise(res=>{
+    c.classList.remove('out');void c.offsetWidth;c.classList.add('in');vib(25);
+    setTimeout(()=>{swap();c.classList.remove('in');c.classList.add('out');res()},1050);
+  });
 }
 $('hand').addEventListener('click',reveal);
 $('toggle').addEventListener('click',()=>{const n=$('tName');n.classList.toggle('blur');$('toggle').textContent=n.classList.contains('blur')?'Mostrar':'Esconder'});
 $('again').addEventListener('click',()=>{
-  $('ticket').classList.remove('show');$('after').classList.remove('on');$('tName').classList.remove('blur');$('toggle').textContent='Esconder';
-  setTimeout(showHand,450);
+  if(busy)return;busy=true;$('after').classList.remove('on');
+  foamWipe(()=>{$('ticket').classList.remove('show');$('tName').classList.remove('blur');$('toggle').textContent='Esconder';
+    const h=$('hand');h.style.transition='';showHand()}).then(()=>setTimeout(()=>busy=false,600));
 });
 
 if(token)load(token);else $('codeForm').classList.remove('hide');
