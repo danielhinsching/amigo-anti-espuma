@@ -9,21 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.foam{height:clamp(90px,16vh,180px);opacity:.9}
-.panel{width:min(96vw,860px);margin-top:22px;text-align:left}
+.panel{width:100%;margin-top:20px;text-align:left;padding-bottom:12dvh}
 .panel .card{width:100%;margin-top:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.stat{flex:1 1 150px;padding:14px 16px;border-radius:12px;background:rgba(12,8,9,.78);border:1px solid rgba(201,161,94,.35)}
-.stat b{display:block;font:34px/1 Anton,Impact,sans-serif;color:var(--gold2)}
-.stat span{font-size:13px;color:#cdbf9f}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{padding:12px;border-radius:14px;background:rgba(14,8,9,.82);border:1px solid rgba(201,161,94,.35);text-align:center}
+.stat b{display:block;font:30px/1 Anton,Impact,sans-serif;color:var(--gold2)}
+.stat span{display:block;font-size:12px;color:#cdbf9f;margin-top:4px;line-height:1.2}
 ul.list{list-style:none;margin:10px 0 0;padding:0}
-ul.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(201,161,94,.2)}
-ul.list .nm{flex:1;font-weight:600}
+ul.list li{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:12px 0;border-top:1px solid rgba(201,161,94,.2)}
+ul.list .nm{font-weight:700;font-size:17px}
+ul.list .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 44px;gap:8px}
 .tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(201,161,94,.5);color:#cdbf9f;white-space:nowrap}
 .tag.ok{background:rgba(80,170,90,.2);border-color:#5fb36b;color:#bfeec6}
-.sm{min-height:40px;padding:0 14px;font-size:13px;letter-spacing:.04em}
-.x{min-height:40px;width:40px;padding:0;border-radius:50%}
+.sm{min-height:44px;padding:0 14px;font-size:14px;letter-spacing:.04em;border-radius:12px}
+.x{min-height:44px;width:44px;padding:0;border-radius:12px;font-size:20px}
+.row .btn{flex:1 1 140px}
+.panel .card{margin-top:12px}
 .confirm{margin-top:12px;padding:14px;border-radius:10px;border:1px solid #c8283a;background:rgba(140,15,27,.2)}
 textarea{min-height:130px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;transition:.3s;z-index:9;
@@ -34,9 +36,12 @@ h3{font:22px/1.1 Anton,Impact,sans-serif;margin:0 0 8px;color:var(--cream);lette
 </style>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><div class="beam"></div><div class="frame"></div><div class="foam"></div></div>
+<div class="stage" aria-hidden="true"><div class="beam"></div><div class="frame"></div></div>
+<div class="foam" aria-hidden="true" style="height:16dvh;z-index:1;opacity:.85">
+  <i style="--x:-30%;--w:90%;--y:40%;--b:.75;--d:8s"></i><i style="--x:45%;--w:90%;--y:38%;--b:.75;--d:9s;--f:-1"></i>
+  <i style="--x:-50%;--w:100%;--y:55%;--d:8.5s;--dl:-3s"></i><i style="--x:30%;--w:100%;--y:58%;--d:7.5s;--dl:-1s;--f:-1"></i></div>
 <main class="wrap">
-  <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1540" height="469" style="width:min(80vw,380px)">
+  <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1540" height="469" style="width:min(70vw,320px)">
   <p class="kicker">PAINEL DO AMIGO SECRETO</p>
 
   <form class="card" id="loginForm">
@@ -117,8 +122,8 @@ async function refresh(){
   $('list').innerHTML=rows.map(r=>`<li data-id="${esc(r.id)}">
     <span class="nm">${esc(r.nome)}</span>
     <span class="tag ${r.aberto_em?'ok':''}">${r.aberto_em?'abriu':(drawn?'não abriu':'aguardando')}</span>
-    <button class="btn ghost sm" data-copy="${esc(r.token)}">Copiar link</button>
-    <button class="btn ghost x" data-del="${esc(r.id)}" aria-label="Remover ${esc(r.nome)}">×</button></li>`).join('');
+    <span class="acts"><button class="btn ghost sm" data-copy="${esc(r.token)}">Copiar link</button>
+    <button class="btn ghost x" data-del="${esc(r.id)}" aria-label="Remover ${esc(r.nome)}">×</button></span></li>`).join('');
 }
 async function login(p){
   pw=p;

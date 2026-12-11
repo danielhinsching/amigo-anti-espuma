@@ -5,88 +5,119 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Amigo Secreto · Anti-Espuma Awards</title>
 <meta name="description" content="Amigo secreto da Liga Ágora no Anti-Espuma Awards. Abra o seu bilhete dourado.">
-<meta name="theme-color" content="#060405">
+<meta name="theme-color" content="#070405">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Seu bilhete dourado chegou">
+<meta property="og:description" content="Amigo secreto · Anti-Espuma Awards · Liga Ágora">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/mao.webp">
 <link rel="stylesheet" href="style.css">
 <style>
-.hand{position:fixed;left:50%;bottom:0;z-index:1;height:min(74vh,940px,125vw);aspect-ratio:1002/1343;transform:translate(-38%,105%);
-  transition:transform 1.3s cubic-bezier(.2,1.25,.35,1);cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;padding:0;
-  background:url(assets/mao.webp) center/contain no-repeat;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
-  .hand.up{transform:translate(-38%,2%);animation:sway 5s ease-in-out 1.4s infinite}
-.hand.down{transform:translate(-38%,110%) rotate(-6deg);transition:transform .9s cubic-bezier(.6,0,.8,.4);animation:none}
-@keyframes sway{0%,100%{transform:translate(-38%,2%) rotate(0)}50%{transform:translate(-38%,2%) rotate(-3deg)}}
-.hand{transform-origin:40% 100%}
-.hand:focus-visible{outline:3px solid #fff3c4;outline-offset:-20px}
-.hint{position:fixed;left:0;right:0;top:max(22px,6vh);z-index:2;text-align:center;color:var(--gold2);letter-spacing:.25em;font-weight:600;font-size:13px;
-  opacity:0;transition:opacity .6s;pointer-events:none}
-.hint.on{opacity:1;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
-.foam{z-index:2;height:clamp(140px,24vh,300px)}
-.after .btn.ghost{background:rgba(10,6,7,.88)}
+.spacer{flex:1;min-height:20px}
+#login .card{margin-bottom:calc(20dvh + 10px)}
+.note{margin:14px 0 0;font-size:13px;color:#a8997d;text-align:center}
+.seal{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.seal b{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:22px Anton,sans-serif;color:#5a2c00;
+  background:radial-gradient(circle at 35% 30%,#fff2b8,#f0b743 55%,#a8641a);box-shadow:0 4px 14px rgba(240,180,60,.35)}
+.seal span{font-size:12px;letter-spacing:.28em;font-weight:700;color:var(--gold2)}
 
-/* o bilhete dourado */
-.ticketWrap{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:18px;perspective:1200px;pointer-events:none}
-.ticket{pointer-events:auto;position:relative;width:min(92vw,460px);aspect-ratio:1.62;border-radius:12px;color:#3b1a02;
-  background:linear-gradient(130deg,#fff0b0 0%,#f6c75a 22%,#d99a2b 48%,#f7d57a 62%,#b8741a 100%);
-  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(243,196,99,.35),inset 0 0 0 2px rgba(255,248,215,.7);
-  -webkit-mask:radial-gradient(circle 16px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 16px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
-  transform:translateY(60vh) rotateX(70deg) rotateZ(-20deg) scale(.3);opacity:0;
-  transition:transform 1.4s cubic-bezier(.15,1.1,.3,1),opacity .4s;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 34px}
+/* palco da revelação */
+.hand{position:fixed;left:50%;bottom:4dvh;z-index:1;height:min(56dvh,122vw,680px);aspect-ratio:1002/1343;border:0;padding:0;background:url(assets/mao.webp) center/contain no-repeat;
+  transform:translate(-50%,105%);transform-origin:42% 100%;transition:transform 1.4s cubic-bezier(.2,1.2,.35,1);cursor:pointer;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.hand.up{transform:translate(-50%,0);animation:sway 5s ease-in-out 1.5s infinite}
+.hand.down{transform:translate(-50%,115%) rotate(-5deg);transition:transform .8s cubic-bezier(.6,0,.8,.3);animation:none}
+@keyframes sway{0%,100%{transform:translate(-50%,0) rotate(0)}50%{transform:translate(-50%,0) rotate(-3.5deg)}}
+.hand:focus-visible{outline:3px solid #fff3c4;outline-offset:-30px}
+.hint{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 22px);transform:translateX(-50%);z-index:4;white-space:nowrap;
+  padding:10px 16px;border-radius:999px;background:rgba(14,8,9,.8);border:1px solid rgba(243,196,99,.5);color:var(--gold2);
+  font-weight:700;letter-spacing:.2em;font-size:12px;opacity:0;transition:opacity .5s;pointer-events:none}
+.hint.on{opacity:1;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.05)}}
+
+/* bilhete dourado (vertical, feito para o celular) */
+.ticketWrap{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px 20px calc(env(safe-area-inset-bottom) + 96px);perspective:1100px;pointer-events:none}
+.ticket{position:relative;width:min(80vw,330px);aspect-ratio:.64;border-radius:18px;color:#3e1c02;pointer-events:auto;
+  background:linear-gradient(155deg,#fff3bd 0%,#f7cd62 20%,#dd9e2e 46%,#f8d77c 60%,#c07e1f 82%,#f1c15a 100%);
+  box-shadow:0 34px 80px rgba(0,0,0,.7),0 0 70px rgba(243,196,99,.35),inset 0 0 0 2px rgba(255,248,215,.75);
+  -webkit-mask:radial-gradient(circle 15px at 0 70%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 70%,#0000 97%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 15px at 0 70%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 70%,#0000 97%,#000) right/51% 100% no-repeat;
+  transform:translateY(75dvh) rotateX(65deg) scale(.55);opacity:0;transition:transform 1.5s cubic-bezier(.15,1.15,.3,1),opacity .35s;overflow:hidden;
+  display:grid;grid-template-rows:70% 30%}
 .ticket.show{transform:none;opacity:1}
-.ticket::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(90,45,0,.45);border-radius:8px}
-.ticket::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);
-  transform:translateX(-120%);animation:shine 3.2s ease-in-out 1.4s infinite}
-@keyframes shine{40%,100%{transform:translateX(120%)}}
-.t-top{font-weight:600;letter-spacing:.3em;font-size:clamp(10px,2.6vw,12px);opacity:.8}
-.t-lab{margin-top:8px;font-size:clamp(14px,3.6vw,17px)}
-.t-name{font:clamp(34px,10vw,58px)/1.02 Anton,Impact,sans-serif;color:#8d0f1c;text-shadow:0 1px 0 rgba(255,240,200,.8);margin:4px 0 6px;word-break:break-word;
-  transition:filter .4s}
-.t-name.blur{filter:blur(14px)}
-.t-foot{font-weight:600;letter-spacing:.22em;font-size:clamp(9px,2.4vw,11px);opacity:.75}
-.after{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px;
-  opacity:0;transition:opacity .6s .9s;pointer-events:none}
-.after.on{opacity:1;pointer-events:auto}
-.burst span{position:fixed;z-index:3;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,240,200,.9);pointer-events:none;animation:pop 1.6s ease-out forwards}
-@keyframes pop{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
+.ticket::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%);transform:translateX(-130%);animation:shine 3.4s ease-in-out 1.6s infinite}
+@keyframes shine{45%,100%{transform:translateX(130%)}}
+.t-main{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 22px 10px;text-align:center}
+.t-main::before{content:"";position:absolute;inset:12px 12px 0;border:1.5px solid rgba(90,45,0,.35);border-bottom:0;border-radius:10px 10px 0 0}
+.t-top{font-weight:700;letter-spacing:.32em;font-size:11px;opacity:.85}
+.t-star{margin:10px 0 6px;font-size:16px;letter-spacing:.6em;color:#8d0f1c;opacity:.8}
+.t-lab{font-size:17px;font-weight:600}
+.t-name{font:clamp(40px,13vw,62px)/.98 Anton,Impact,sans-serif;color:#8d0f1c;text-shadow:0 1px 0 rgba(255,240,200,.85);margin:8px 0 0;
+  overflow-wrap:anywhere;transition:filter .35s}
+.t-name.blur{filter:blur(16px)}
+.t-stub{position:relative;border-top:2px dashed rgba(90,45,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 16px 16px;text-align:center}
+.t-stub b{font:20px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#5a2c00}
+.t-stub small{font-weight:700;letter-spacing:.26em;font-size:10px;opacity:.75}
+.after{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;
+  padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);opacity:0;transform:translateY(20px);transition:.5s .9s;pointer-events:none}
+.after.on{opacity:1;transform:none;pointer-events:auto}
+.burst span{position:fixed;left:50%;top:45%;z-index:4;border-radius:50%;border:1.5px solid rgba(255,244,215,.95);
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.7) 0 12%,rgba(255,255,255,.05) 35%,rgba(255,200,240,.25));pointer-events:none;animation:pop 1.7s ease-out forwards}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3);opacity:0}}
 </style>
 </head>
 <body>
 <div class="stage" aria-hidden="true"><div class="beam"></div><div class="frame"></div><div class="bubbles" id="bubbles"></div></div>
 
 <main class="wrap" id="login">
-  <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1540" height="469">
+  <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1200" height="365">
   <p class="kicker">AMIGO SECRETO</p>
-  <section class="card" id="card">
+  <div class="spacer"></div>
+  <section class="card">
     <div id="hello" class="hide">
+      <div class="seal"><b>★</b><span>BILHETE DOURADO</span></div>
       <h2 id="helloName">Olá!</h2>
-      <p>Seu bilhete dourado está esperando por você.</p>
-      <button class="btn full" id="enter">Entrar e abrir meu bilhete</button>
+      <p>Tem um bilhete dourado com o seu nome esperando por você. Quem será que você tirou?</p>
+      <button class="btn full" id="enter">Abrir meu bilhete</button>
     </div>
     <form id="codeForm" class="hide">
+      <div class="seal"><b>★</b><span>ACESSO</span></div>
       <h2>Entrar</h2>
-      <p>Use o link que você recebeu. Se preferir, cole aqui o código do seu bilhete.</p>
+      <p>Abra o link que você recebeu no privado ou cole o código aqui.</p>
       <label for="code">Código do bilhete</label>
-      <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: 3fa9c1e07b2d4e8a51">
+      <input id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole o link ou o código">
       <button class="btn full" type="submit">Entrar</button>
     </form>
     <p class="err" id="err" role="alert"></p>
+    <p class="note">Esse link é só seu. Não repasse.</p>
   </section>
 </main>
 
-<div class="hint" id="hint">TOQUE NO BILHETE</div>
+<div class="hint" id="hint">TOQUE NO ENVELOPE</div>
 <button class="hand" id="hand" aria-label="Abrir o bilhete dourado" hidden></button>
-<div class="stage" aria-hidden="true" style="z-index:2"><div class="foam" id="foam"></div></div>
+
+<div class="foam" id="foam" aria-hidden="true">
+  <i style="--x:-62%;--w:135%;--y:30%;--b:.7;--d:8s"></i>
+  <i style="--x:28%;--w:130%;--y:26%;--b:.7;--d:9s;--dl:-3s;--f:-1"></i>
+  <i style="--x:-22%;--w:128%;--y:38%;--b:.85;--d:7s;--dl:-2s;--f:-1"></i>
+  <i style="--x:-78%;--w:145%;--y:46%;--b:.95;--d:8.5s;--dl:-5s"></i>
+  <i style="--x:38%;--w:140%;--y:47%;--b:.95;--d:7.5s;--dl:-1s"></i>
+  <i style="--x:-28%;--w:150%;--y:58%;--b:1;--d:9.5s;--dl:-4s;--f:-1"></i>
+</div>
 
 <div class="ticketWrap"><div class="ticket" id="ticket" aria-live="polite">
-  <div class="t-top">BILHETE DOURADO · AMIGO SECRETO</div>
-  <div class="t-lab" id="tLab">Você tirou</div>
-  <div class="t-name" id="tName"></div>
-  <div class="t-foot">ANTI-ESPUMA AWARDS · LIGA ÁGORA</div>
+  <div class="t-main">
+    <div class="t-top">BILHETE DOURADO</div>
+    <div class="t-star">★ ★ ★</div>
+    <div class="t-lab" id="tLab">Você tirou</div>
+    <div class="t-name" id="tName"></div>
+  </div>
+  <div class="t-stub"><b>ANTI-ESPUMA AWARDS</b><small>AMIGO SECRETO · LIGA ÁGORA</small></div>
 </div></div>
 <div class="after" id="after">
-  <button class="btn ghost" id="toggle">Esconder nome</button>
+  <button class="btn ghost" id="toggle">Esconder</button>
   <button class="btn" id="again">Ver de novo</button>
 </div>
 <div class="burst" id="burst"></div>
@@ -96,58 +127,59 @@
 {
 const $=id=>document.getElementById(id);
 const bub=$('bubbles');
-for(let i=0;i<14;i++){const s=document.createElement('span');const r=6+Math.random()*18;
-  Object.assign(s.style,{width:r+'px',height:r+'px',left:(Math.random()*100)+'%',animationDuration:(7+Math.random()*7)+'s',animationDelay:(-Math.random()*12)+'s'});bub.appendChild(s)}
+for(let i=0;i<12;i++){const s=document.createElement('span');const r=6+Math.random()*16;
+  Object.assign(s.style,{width:r+'px',height:r+'px',left:(4+Math.random()*92)+'%',animationDuration:(7+Math.random()*7)+'s',animationDelay:(-Math.random()*12)+'s'});bub.appendChild(s)}
 
 const params=new URLSearchParams(location.search);
 let token=params.get('c')||'';
 try{if(!token)token=localStorage.getItem('ae_token')||''}catch(e){}
 let data=null;
+const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
-const msg={link_invalido:'Esse link não é válido. Confere com quem te mandou.'};
 async function load(t){
   $('err').textContent='';
   try{
     const r=await rpc('meu_bilhete',{p_token:t,p_abrir:false});
+    if(!r||!r[0])throw new Error('link_invalido');
     data=r[0];token=t;
     try{localStorage.setItem('ae_token',t)}catch(e){}
-    $('helloName').textContent='Olá, '+data.nome+'!';
+    $('helloName').textContent='Olá, '+data.nome.split(' ')[0]+'!';
     $('hello').classList.remove('hide');$('codeForm').classList.add('hide');
   }catch(e){
     $('codeForm').classList.remove('hide');$('hello').classList.add('hide');
-    if(t)$('err').textContent=msg[e.message]||'Não consegui conectar. Tenta de novo em instantes.';
+    if(t)$('err').textContent=e.message==='link_invalido'?'Esse link não é válido. Confere com quem te mandou.':'Não consegui conectar. Tenta de novo em instantes.';
     try{localStorage.removeItem('ae_token')}catch(_){}
   }
 }
-$('codeForm').addEventListener('submit',e=>{e.preventDefault();const v=$('code').value.trim();
-  const m=v.match(/[?&]c=([a-f0-9]+)/i);load(m?m[1]:v)});
+$('codeForm').addEventListener('submit',e=>{e.preventDefault();const v=$('code').value.trim();const m=v.match(/[?&]c=([a-f0-9]+)/i);load(m?m[1]:v)});
 
-$('enter').addEventListener('click',()=>{
-  $('login').classList.add('hide');
-  const h=$('hand');h.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('up')));
-  setTimeout(()=>$('hint').classList.add('on'),1300);
-});
+function showHand(){
+  const h=$('hand');h.hidden=false;h.classList.remove('down','up');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('up')));
+  setTimeout(()=>$('hint').classList.add('on'),1400);
+}
+$('enter').addEventListener('click',()=>{vib(15);$('login').classList.add('hide');showHand()});
 
 function burst(){
   const b=$('burst');b.innerHTML='';
-  for(let i=0;i<26;i++){const s=document.createElement('span');const a=Math.random()*Math.PI*2,d=120+Math.random()*220,r=6+Math.random()*16;
-    Object.assign(s.style,{left:'50%',top:'50%',width:r+'px',height:r+'px','--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px',animationDelay:(Math.random()*.3)+'s'});b.appendChild(s)}
+  for(let i=0;i<22;i++){const s=document.createElement('span');const a=Math.random()*Math.PI*2,d=90+Math.random()*170,r=8+Math.random()*18;
+    Object.assign(s.style,{width:r+'px',height:r+'px','--dx':Math.cos(a)*d+'px','--dy':Math.sin(a)*d+'px',animationDelay:(Math.random()*.25)+'s'});b.appendChild(s)}
 }
+let busy=false;
 async function reveal(){
-  const h=$('hand');if(h.classList.contains('down'))return;
-  $('hint').classList.remove('on');
-  try{const r=await rpc('meu_bilhete',{p_token:token,p_abrir:true});data=r[0]}catch(e){}
+  const h=$('hand');if(busy||h.classList.contains('down'))return;busy=true;
+  $('hint').classList.remove('on');vib([20,40,30]);
+  try{const r=await rpc('meu_bilhete',{p_token:token,p_abrir:true});if(r&&r[0])data=r[0]}catch(e){}
   h.classList.add('down');
-  if(data&&data.sorteio_feito){$('tLab').textContent='Você tirou';$('tName').textContent=data.sorteado}
-  else{$('tLab').textContent='Calma, '+(data?data.nome:'')+'!';$('tName').textContent='Sorteio em breve';$('toggle').classList.add('hide')}
-  setTimeout(()=>{$('ticket').classList.add('show');burst();$('after').classList.add('on')},550);
+  if(data&&data.sorteio_feito){$('tLab').textContent='Você tirou';$('tName').textContent=data.sorteado;$('toggle').classList.remove('hide')}
+  else{$('tLab').textContent='Calma, '+(data?data.nome.split(' ')[0]:'')+'!';$('tName').textContent='Sorteio em breve';$('toggle').classList.add('hide')}
+  setTimeout(()=>{$('ticket').classList.add('show');burst();$('after').classList.add('on');busy=false},500);
 }
 $('hand').addEventListener('click',reveal);
-$('toggle').addEventListener('click',()=>{const n=$('tName');n.classList.toggle('blur');$('toggle').textContent=n.classList.contains('blur')?'Mostrar nome':'Esconder nome'});
+$('toggle').addEventListener('click',()=>{const n=$('tName');n.classList.toggle('blur');$('toggle').textContent=n.classList.contains('blur')?'Mostrar':'Esconder'});
 $('again').addEventListener('click',()=>{
-  $('ticket').classList.remove('show');$('after').classList.remove('on');$('tName').classList.remove('blur');$('toggle').textContent='Esconder nome';
-  const h=$('hand');h.classList.remove('down','up');
-  setTimeout(()=>{h.classList.add('up');setTimeout(()=>$('hint').classList.add('on'),1300)},700);
+  $('ticket').classList.remove('show');$('after').classList.remove('on');$('tName').classList.remove('blur');$('toggle').textContent='Esconder';
+  setTimeout(showHand,450);
 });
 
 if(token)load(token);else $('codeForm').classList.remove('hide');
