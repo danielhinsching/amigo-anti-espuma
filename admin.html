@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Amigo Secreto Anti-Espuma</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.foam{height:clamp(90px,16vh,180px);opacity:.9}
+.panel{width:min(96vw,860px);margin-top:22px;text-align:left}
+.panel .card{width:100%;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{flex:1 1 150px;padding:14px 16px;border-radius:12px;background:rgba(12,8,9,.78);border:1px solid rgba(201,161,94,.35)}
+.stat b{display:block;font:34px/1 Anton,Impact,sans-serif;color:var(--gold2)}
+.stat span{font-size:13px;color:#cdbf9f}
+ul.list{list-style:none;margin:10px 0 0;padding:0}
+ul.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(201,161,94,.2)}
+ul.list .nm{flex:1;font-weight:600}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid rgba(201,161,94,.5);color:#cdbf9f;white-space:nowrap}
+.tag.ok{background:rgba(80,170,90,.2);border-color:#5fb36b;color:#bfeec6}
+.sm{min-height:40px;padding:0 14px;font-size:13px;letter-spacing:.04em}
+.x{min-height:40px;width:40px;padding:0;border-radius:50%}
+.confirm{margin-top:12px;padding:14px;border-radius:10px;border:1px solid #c8283a;background:rgba(140,15,27,.2)}
+textarea{min-height:130px;resize:vertical}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;transition:.3s;z-index:9;
+  background:#1b1213;border:1px solid var(--gold);padding:10px 18px;border-radius:999px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+h3{font:22px/1.1 Anton,Impact,sans-serif;margin:0 0 8px;color:var(--cream);letter-spacing:.02em}
+.muted{color:#bfb197;font-size:14px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="stage" aria-hidden="true"><div class="beam"></div><div class="frame"></div><div class="foam"></div></div>
+<main class="wrap">
+  <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1540" height="469" style="width:min(80vw,380px)">
+  <p class="kicker">PAINEL DO AMIGO SECRETO</p>
+
+  <form class="card" id="loginForm">
+    <h2>Acesso do admin</h2>
+    <p>Digite a senha do painel.</p>
+    <label for="pw">Senha</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="btn full" type="submit">Entrar</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+
+  <div class="panel hide" id="panel">
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>participantes</span></div>
+      <div class="stat"><b id="sDraw">Não</b><span id="sDrawWhen">sorteio feito</span></div>
+      <div class="stat"><b id="sOpen">0</b><span>já abriram o bilhete</span></div>
+    </div>
+
+    <section class="card">
+      <h3>Participantes</h3>
+      <p class="muted">Cada pessoa tem um link próprio. Mande o link no privado: quem abre vê só o próprio sorteado.</p>
+      <div class="row">
+        <button class="btn sm" id="copyAll">Copiar todos os links</button>
+        <button class="btn red sm" id="drawBtn">Fazer o sorteio</button>
+      </div>
+      <div class="confirm hide" id="drawConfirm">
+        <p style="margin:0 0 10px" id="drawText">Sortear agora?</p>
+        <div class="row"><button class="btn red sm" id="drawYes">Sim, sortear</button><button class="btn ghost sm" id="drawNo">Cancelar</button></div>
+      </div>
+      <ul class="list" id="list"></ul>
+      <p class="muted" id="empty">Ninguém cadastrado ainda. Adicione os nomes abaixo.</p>
+    </section>
+
+    <section class="card">
+      <h3>Adicionar nomes</h3>
+      <p class="muted">Um nome por linha. Nomes repetidos são ignorados.</p>
+      <textarea id="names" placeholder="Ana&#10;Bruno&#10;Carla"></textarea>
+      <button class="btn full" id="addBtn">Adicionar</button>
+      <p class="err" id="addErr" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <h3>Trocar a senha do painel</h3>
+      <label for="newpw">Nova senha (mínimo 8 caracteres)</label>
+      <input id="newpw" type="password" autocomplete="new-password">
+      <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="pwBtn">Salvar nova senha</button><button class="btn ghost sm" id="logout">Sair</button></div>
+      <p class="err" id="pwErr" role="alert"></p>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let pw='';try{pw=sessionStorage.getItem('ae_admin')||''}catch(e){}
+let rows=[];
+const linkOf=t=>location.origin+'/?c='+t;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const errs={senha_invalida:'Senha incorreta.',minimo_3:'Precisa de pelo menos 3 participantes.',senha_curta:'A senha precisa de 8 caracteres ou mais.'};
+const em=e=>errs[e.message]||'Algo deu errado. Tenta de novo.';
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1800)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copiado!')}catch(e){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('Copiado!')}catch(_){toast('Não deu para copiar')}ta.remove()}}
+
+async function refresh(){
+  rows=await rpc('admin_listar',{p_senha:pw});
+  const drawn=rows.some(r=>r.tem_par);
+  $('sTotal').textContent=rows.length;
+  $('sDraw').textContent=drawn?'Sim':'Não';
+  const w=rows[0]&&rows[0].sorteado_em;
+  $('sDrawWhen').textContent=drawn&&w?'sorteio feito em '+new Date(w).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'sorteio feito';
+  $('sOpen').textContent=rows.filter(r=>r.aberto_em).length;
+  $('drawBtn').textContent=drawn?'Refazer o sorteio':'Fazer o sorteio';
+  $('empty').classList.toggle('hide',rows.length>0);
+  $('list').innerHTML=rows.map(r=>`<li data-id="${esc(r.id)}">
+    <span class="nm">${esc(r.nome)}</span>
+    <span class="tag ${r.aberto_em?'ok':''}">${r.aberto_em?'abriu':(drawn?'não abriu':'aguardando')}</span>
+    <button class="btn ghost sm" data-copy="${esc(r.token)}">Copiar link</button>
+    <button class="btn ghost x" data-del="${esc(r.id)}" aria-label="Remover ${esc(r.nome)}">×</button></li>`).join('');
+}
+async function login(p){
+  pw=p;
+  try{await refresh();try{sessionStorage.setItem('ae_admin',pw)}catch(e){}
+    $('loginForm').classList.add('hide');$('panel').classList.remove('hide')}
+  catch(e){$('loginErr').textContent=em(e);try{sessionStorage.removeItem('ae_admin')}catch(_){}}
+}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();$('loginErr').textContent='';login($('pw').value)});
+
+$('list').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]'),d=e.target.closest('[data-del]');
+  if(c){const r=rows.find(x=>x.token===c.dataset.copy);copy(r.nome+': '+linkOf(r.token))}
+  if(d){
+    if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='?';d.classList.add('red');toast(rows.some(r=>r.tem_par)?'Toque de novo para remover (o sorteio será desfeito)':'Toque de novo para remover');
+      setTimeout(()=>{d.dataset.sure='';d.textContent='×';d.classList.remove('red')},3000);return}
+    try{await rpc('admin_remover',{p_senha:pw,p_id:d.dataset.del});await refresh();toast('Removido')}catch(err){toast(em(err))}
+  }
+});
+$('copyAll').addEventListener('click',()=>{if(!rows.length)return toast('Nenhum participante');
+  copy(rows.map(r=>r.nome+': '+linkOf(r.token)).join('\n'))});
+$('drawBtn').addEventListener('click',()=>{
+  const drawn=rows.some(r=>r.tem_par);
+  $('drawText').textContent=drawn?'Refazer o sorteio troca todos os pares, inclusive de quem já abriu o bilhete. Continuar?':'Sortear agora entre '+rows.length+' participantes? Depois disso cada um já pode abrir o próprio link.';
+  $('drawConfirm').classList.remove('hide')});
+$('drawNo').addEventListener('click',()=>$('drawConfirm').classList.add('hide'));
+$('drawYes').addEventListener('click',async()=>{
+  $('drawYes').disabled=true;
+  try{await rpc('admin_sortear',{p_senha:pw});await refresh();toast('Sorteio feito!')}catch(e){toast(em(e))}
+  $('drawYes').disabled=false;$('drawConfirm').classList.add('hide')});
+$('addBtn').addEventListener('click',async()=>{
+  $('addErr').textContent='';const names=$('names').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!names.length)return;
+  try{const n=await rpc('admin_adicionar',{p_senha:pw,p_nomes:names});$('names').value='';await refresh();
+    toast(n+' adicionado'+(n===1?'':'s')+(rows.some(r=>r.tem_par)?' · refaça o sorteio para incluir':''))}
+  catch(e){$('addErr').textContent=em(e)}});
+$('pwBtn').addEventListener('click',async()=>{
+  $('pwErr').textContent='';const nv=$('newpw').value;
+  try{await rpc('admin_trocar_senha',{p_senha:pw,p_nova:nv});pw=nv;try{sessionStorage.setItem('ae_admin',pw)}catch(e){}
+    $('newpw').value='';toast('Senha trocada')}catch(e){$('pwErr').textContent=em(e)}});
+$('logout').addEventListener('click',()=>{try{sessionStorage.removeItem('ae_admin')}catch(e){}location.reload()});
+
+if(pw)login(pw);
+}
+</script>
+</body>
+</html>
