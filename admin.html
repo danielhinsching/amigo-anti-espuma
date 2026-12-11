@@ -6,33 +6,39 @@
 <title>Admin · Amigo Secreto Anti-Espuma</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+.card{padding:20px;border-radius:18px;background:rgba(22,14,15,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card h2{font-size:28px;margin-bottom:6px}
+.card>p{color:var(--muted);margin-bottom:18px}
+#loginForm{margin-top:28px}
+#loginForm .btn{margin-top:16px}
+
 .panel{width:100%;margin-top:20px;text-align:left;padding-bottom:12dvh}
 .panel .card{width:100%;margin-top:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat{padding:12px;border-radius:14px;background:rgba(14,8,9,.82);border:1px solid rgba(201,161,94,.35);text-align:center}
-.stat b{display:block;font:30px/1 'Playfair Display',Georgia,serif;color:var(--gold2)}
-.stat span{display:block;font-size:15px;font-style:italic;color:#cdbf9f;margin-top:4px;line-height:1.2}
+.stat{padding:14px 12px;border-radius:14px;background:rgba(255,255,255,.05);text-align:left}
+.stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.stat span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.2}
 ul.list{list-style:none;margin:10px 0 0;padding:0}
-ul.list li{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center;padding:12px 0;border-top:1px solid rgba(201,161,94,.2)}
-ul.list .nm{font:700 19px/1.2 'Playfair Display',Georgia,serif}
+ul.list li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+ul.list .nm{font-size:17px;font-weight:600;letter-spacing:-.01em}
 ul.list .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 44px;gap:8px}
-.tag{font-size:15px;font-style:italic;padding:3px 9px;border-radius:999px;border:1px solid rgba(201,161,94,.5);color:#cdbf9f;white-space:nowrap}
-.tag.ok{background:rgba(80,170,90,.2);border-color:#5fb36b;color:#bfeec6}
+.tag{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
+.tag.ok{background:rgba(110,200,130,.16);color:#a9e7b6}
 .sm{min-height:46px;padding:0 16px;font-size:16px}
 .x{min-height:46px;width:46px;padding:0;font-size:22px;font-style:normal}
 .row .btn{flex:1 1 140px}
 .panel .card{margin-top:12px}
-.confirm{margin-top:12px;padding:14px;border-radius:10px;border:1px solid #c8283a;background:rgba(140,15,27,.2)}
+.confirm{margin-top:12px;padding:16px;border-radius:14px;background:rgba(179,32,47,.14)}
 textarea{min-height:130px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;transition:.3s;z-index:9;
-  background:#1b1213;border:1px solid var(--gold);padding:10px 18px;border-radius:999px}
+  background:var(--ink);color:#120b0c;font-weight:600;padding:12px 18px;border-radius:999px}
 .toast.on{opacity:1;transform:translateX(-50%)}
-h3{font:22px/1.1 'Playfair Display',Georgia,serif;margin:0 0 8px;color:var(--cream);letter-spacing:.02em}
-.muted{color:#bfb197;font-size:17px;margin:0 0 12px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+.muted{color:var(--muted);font-size:15px;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -42,7 +48,7 @@ h3{font:22px/1.1 'Playfair Display',Georgia,serif;margin:0 0 8px;color:var(--cre
   <i style="--x:-50%;--w:100%;--y:55%;--d:8.5s;--dl:-3s"></i><i style="--x:30%;--w:100%;--y:58%;--d:7.5s;--dl:-1s;--f:-1"></i></div>
 <main class="wrap">
   <img class="title" src="assets/titulo.webp" alt="Anti-Espuma Awards" width="1540" height="469" style="width:min(70vw,320px)">
-  <p class="kicker">Painel do amigo secreto</p>
+  <p class="eyebrow">Painel do amigo secreto</p>
 
   <form class="card" id="loginForm">
     <h2>Acesso do admin</h2>
@@ -64,7 +70,7 @@ h3{font:22px/1.1 'Playfair Display',Georgia,serif;margin:0 0 8px;color:var(--cre
       <h3>Participantes</h3>
       <p class="muted">Cada pessoa tem um link próprio. Mande o link no privado: quem abre vê só o próprio sorteado.</p>
       <div class="row">
-        <button class="btn sm" id="copyAll">Copiar todos os links</button>
+        <button class="btn sm" id="copyAll">Copiar links</button>
         <button class="btn red sm" id="drawBtn">Fazer o sorteio</button>
       </div>
       <div class="confirm hide" id="drawConfirm">
