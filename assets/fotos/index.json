@@ -76,6 +76,14 @@
 "nome": "Natali"
 },
 {
+"foto": "assets/fotos/natali-2.webp",
+"nome": "Natalí (2)"
+},
+{
+"foto": "assets/fotos/rafa-saraiva.webp",
+"nome": "Rafa Saraiva"
+},
+{
 "foto": "assets/fotos/rafael.webp",
 "nome": "Rafael"
 },
@@ -88,12 +96,24 @@
 "nome": "Samuel"
 },
 {
+"foto": "assets/fotos/saraiva.webp",
+"nome": "Saraiva"
+},
+{
+"foto": "assets/fotos/spagnoli.webp",
+"nome": "Spagnoli"
+},
+{
 "foto": "assets/fotos/stefani.webp",
 "nome": "Stefani"
 },
 {
 "foto": "assets/fotos/takeo.webp",
 "nome": "Takeo"
+},
+{
+"foto": "assets/fotos/takeo-2.webp",
+"nome": "Takeo (2)"
 },
 {
 "foto": "assets/fotos/victor.webp",
